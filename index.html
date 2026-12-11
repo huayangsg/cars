@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>买二手车 · 车贷月供计算器 | 华阳 Hua Yang</title>
+<meta name="description" content="买二手车，先算清楚每个月要供多少。独立 STA 检查、6 个月引擎和变速箱保修、all-in 报价。Hua Yang, Carros Centre. Since 1984.">
+<meta property="og:title" content="买二手车，先算清楚每个月要供多少 | 华阳 Hua Yang">
+<meta property="og:description" content="车贷月供计算器 · 独立 STA 检查 · 6 个月保修 · all-in 报价">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20682%20750%22%3E%3Crect%20width%3D%22682%22%20height%3D%22750%22%20fill%3D%22%23EE2028%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%22124.0%22%20y%3D%22107.0%22%20width%3D%2260.0%22%20height%3D%22536.0%22/%3E%3Crect%20x%3D%22498.0%22%20y%3D%22107.0%22%20width%3D%2259.0%22%20height%3D%22536.0%22/%3E%3Crect%20x%3D%22308.0%22%20y%3D%220.0%22%20width%3D%2260.0%22%20height%3D%22311.0%22/%3E%3Crect%20x%3D%22308.0%22%20y%3D%22251.0%22%20width%3D%22249.0%22%20height%3D%2260.0%22/%3E%3Crect%20x%3D%22124.0%22%20y%3D%22435.0%22%20width%3D%22249.0%22%20height%3D%2258.0%22/%3E%3Crect%20x%3D%22314.0%22%20y%3D%22493.0%22%20width%3D%2259.0%22%20height%3D%22227.0%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F5F4F1; --card:#FFFFFF; --soft:#F7F6F3;
+  --red:#E31E26; --red-dark:#B3141B; --red-soft:#FDF1F1;
+  --ink:#121315; --ink-2:#1A1C1F; --muted:#6B6E74; --line:#E3E1DC; --line-2:#EEECE8;
+  --wa:#1FA855; --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55; font-size:16px;
+  padding-bottom:84px; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+.en{display:block;color:var(--muted);font-size:.86em;font-weight:400;letter-spacing:.01em}
+
+/* Header */
+header{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(10px);-webkit-backdrop-filter:saturate(1.6) blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo{height:24px;width:auto;display:block}
+.brand .div{width:1px;height:20px;background:var(--line)}
+.brand small{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;line-height:1.25}
+.hdr-wa{font-size:13px;font-weight:600;color:#fff;background:var(--ink);text-decoration:none;border-radius:8px;padding:8px 14px;letter-spacing:.02em}
+
+/* Hero */
+.hero{background:radial-gradient(120% 90% at 100% 0%,rgba(227,30,38,.28) 0%,rgba(227,30,38,0) 55%),linear-gradient(180deg,#141518 0%,#0E0F11 100%);color:#fff;padding:40px 0 92px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:18px}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--red)}
+h1{font-size:clamp(28px,7.6vw,44px);line-height:1.18;font-weight:700;letter-spacing:-.015em}
+h1 .hl{color:var(--red)}
+h1 .nw{white-space:nowrap}
+.hero p.en-sub{margin-top:12px;font-size:15px;color:rgba(255,255,255,.62)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:12.5px;color:rgba(255,255,255,.7)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red)}
+
+/* Calculator */
+.calc{background:var(--card);border-radius:16px;box-shadow:0 24px 48px -24px rgba(17,18,20,.28),0 0 0 1px rgba(17,18,20,.05);padding:24px 20px;margin-top:-62px;position:relative;z-index:2}
+.step-label{font-size:14px;font-weight:600;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.step-label .n{flex:none;font-size:11px;font-weight:700;color:var(--red);letter-spacing:.04em;font-variant-numeric:tabular-nums;min-width:18px}
+.step-label .n::before{content:"0"}
+.step-label .en{display:inline;font-size:12px}
+.opts{display:grid;gap:8px;margin-bottom:22px}
+.opts.cats{grid-template-columns:1fr 1fr}
+.opts.yrs{grid-template-columns:1fr 1fr}
+.opt{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 13px;text-align:left;cursor:pointer;font:inherit;color:inherit;position:relative;transition:border-color .15s,box-shadow .15s,background .15s}
+.opt b{display:block;font-size:15.5px;font-weight:650}
+.opt span{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--soft)}
+.opt[aria-pressed="true"]::after{content:"";position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.result{background:var(--soft);border:1px solid var(--line-2);border-radius:12px;padding:20px 16px;text-align:center}
+.result .lbl{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.amount{font-size:clamp(40px,11.5vw,54px);font-weight:700;color:var(--ink);letter-spacing:-.025em;line-height:1.1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.month{display:inline-block;font-size:12.5px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.calc-note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.calc-note.warn{color:var(--red-dark)}
+.next-month{font-size:13px;margin-top:10px;color:var(--ink)}
+.sec-head{display:flex;align-items:center;gap:12px;margin:28px 0 16px;padding-top:22px;border-top:1px solid var(--line-2)}
+.sec-head .pill{white-space:nowrap;flex:none;border:1px solid var(--ink);color:var(--ink);font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:5px;letter-spacing:.14em}
+.sec-head b{font-size:16px;font-weight:650}
+.sec-head .en{display:inline;font-size:12px}
+.hint{font-size:12px;color:var(--muted);margin:-4px 0 10px}
+.field{margin-bottom:20px}
+.inp{display:flex;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;height:52px;transition:border-color .15s,box-shadow .15s}
+.inp:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,18,20,.08)}
+.inp span{color:var(--muted);font-weight:600;font-size:16px}
+.inp input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:19px;font-weight:650;color:var(--ink);padding:0 6px;outline:none;font-variant-numeric:tabular-nums}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.chips .chip{padding:8px 0}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.chip:disabled{opacity:.3;cursor:not-allowed}
+.tenure{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tenure .chip{padding:10px 0;font-size:15px}
+.loan-out{background:var(--ink-2);color:#fff;border-radius:12px;padding:20px 18px}
+.loan-out .big{text-align:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.loan-out .big .lbl{font-size:12px;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.04em}
+.loan-out .big .v{font-size:clamp(34px,10vw,46px);font-weight:700;color:#fff;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.loan-out .big .v small{font-size:14px;color:rgba(255,255,255,.55);font-weight:500;letter-spacing:0}
+.lrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;font-variant-numeric:tabular-nums}
+.lrow span{color:rgba(255,255,255,.6)}
+.lrow b{font-weight:600}
+/* Predictor */
+.pred{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:24px 20px;margin-top:20px}
+.pred .tag{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-weight:700;font-size:11px;letter-spacing:.18em}
+.pred .tag::before{content:"";width:18px;height:2px;background:var(--red)}
+.pred h3{font-size:21px;line-height:1.3;margin:10px 0 4px;font-weight:700;letter-spacing:-.01em}
+.pred h3 .en{font-size:13px;margin-top:2px;font-weight:400;letter-spacing:0}
+.pred .explain{font-size:13px;color:var(--muted);margin:10px 0 18px;background:var(--soft);border-left:2px solid var(--red);border-radius:0 8px 8px 0;padding:10px 12px}
+.pred .explain b{color:var(--ink)}
+.opts.cats.sm .opt{padding:10px 6px;text-align:center}
+.opts.cats.sm .opt[aria-pressed="true"]::after{display:none}
+.opts.cats.sm{grid-template-columns:repeat(4,1fr)}
+.tl{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 8px;align-items:center;font-size:14px;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.tl .hd{font-size:11px;color:var(--muted);font-weight:600;text-align:center;letter-spacing:.03em}
+.tl .mo{font-weight:600;font-size:13px;white-space:nowrap}
+.tl .cell{background:var(--soft);border:1px solid var(--line-2);border-radius:8px;padding:8px 6px;text-align:center;font-weight:600}
+.tl .cell.guess{background:var(--card);border:1px dashed #C9C6C0;color:var(--red-dark)}
+.tl .cell.guess small{display:block;font-size:10.5px;font-weight:500;color:var(--muted)}
+.pred-out{background:var(--soft);border:1px solid var(--line-2);border-radius:12px;padding:18px 16px;text-align:center}
+.pred-out .lbl{font-size:12px;color:var(--muted);font-weight:600}
+.pred-out .v{font-size:clamp(34px,10vw,46px);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.pred-out .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pred-out .two div{background:var(--card);border:1px solid var(--line-2);border-radius:8px;padding:8px;font-size:12px;color:var(--muted)}
+.pred-out .two b{display:block;font-size:17px;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.trend{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:8px;line-height:1.35}
+.trend small{font-weight:500;font-size:11.5px;opacity:.85}
+.trend.up{background:var(--red-soft);color:var(--red-dark)}
+.trend.down{background:#E9F4EC;color:#1D6B3A}
+.trend.same{background:var(--card);color:var(--muted)}
+.disclaimer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.55}
+
+/* Buttons */
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--ink);color:#fff;text-decoration:none;font-weight:650;font-size:16px;border-radius:10px;padding:15px 18px;margin-top:18px;letter-spacing:.01em;transition:transform .15s,filter .15s}
+.btn-wa:active{transform:scale(.99);filter:brightness(.95)}
+.btn-wa small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.btn-wa svg{width:22px;height:22px;flex:none;color:#25D366}
+
+/* Sections */
+section.block{padding:52px 0 6px}
+h2{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}
+h2 .en{font-size:14px;margin-top:6px;font-weight:400;letter-spacing:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--red);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.kicker::before{content:"";width:18px;height:2px;background:var(--red)}
+.lead{color:var(--muted);margin:12px 0 20px;font-size:15px}
+
+.list{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;gap:14px;align-items:flex-start;background:var(--card);padding:16px}
+.ico{width:38px;height:38px;border-radius:9px;background:var(--soft);border:1px solid var(--line-2);color:var(--ink);display:grid;place-items:center;flex:none}
+.ico svg{width:19px;height:19px}
+.item b{display:block;font-size:15.5px;font-weight:650}
+.item p{font-size:13.5px;color:var(--muted)}
+
+.free{background:linear-gradient(180deg,#17181B,#0F1012);color:#fff;border-radius:16px;padding:28px 22px;position:relative;overflow:hidden}
+.free::before{content:"";position:absolute;right:-80px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(227,30,38,.35),rgba(227,30,38,0) 70%)}
+.free .tag{display:inline-block;position:relative;background:var(--red);color:#fff;font-weight:700;font-size:11px;padding:4px 9px;border-radius:5px;letter-spacing:.14em}
+.free h2{margin-top:14px;position:relative}
+.free h2 .en{color:rgba(255,255,255,.6)}
+.free p.lead{color:rgba(255,255,255,.7);position:relative}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:8px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);position:relative}
+.checks li{list-style:none;font-size:14px;display:flex;gap:9px;align-items:flex-start}
+.checks li::before{content:"";width:15px;height:15px;flex:none;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4l3.2 3L13 4.6' fill='none' stroke='%23E31E26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.checks li .en{display:block;font-size:12px;color:rgba(255,255,255,.55)}
+
+.steps{display:grid;gap:0}
+.stp{display:flex;gap:16px;position:relative;padding-bottom:22px}
+.stp:not(:last-child)::before{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:1px;background:var(--line)}
+.stp .num{width:35px;height:35px;border-radius:50%;background:var(--card);border:1px solid var(--ink);color:var(--ink);font-weight:700;display:grid;place-items:center;flex:none;font-size:13px;font-variant-numeric:tabular-nums}
+.stp:first-child .num{background:var(--ink);color:#fff}
+.stp b{display:block;font-size:15.5px;font-weight:650;padding-top:5px}
+.stp p{font-size:13.5px;color:var(--muted)}
+
+.contact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 18px}
+.crow{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.crow:last-of-type{border-bottom:0}
+.crow .ico{width:34px;height:34px}
+.crow b{display:block;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.crow a,.crow span.v{font-size:15.5px;font-weight:600;text-decoration:none}
+.map-btn{display:block;text-align:center;margin-top:8px;padding:13px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px}
+
+footer{text-align:center;font-size:12px;color:var(--muted);padding:40px 20px 22px;line-height:1.7}
+footer .logo{height:18px;margin:0 auto 12px;color:var(--ink)}
+footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px;letter-spacing:.01em}
+
+/* Sticky WhatsApp bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(10px);-webkit-backdrop-filter:saturate(1.6) blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.sticky .btn-wa{margin:0 auto;max-width:600px;padding:13px 16px;font-size:15.5px}
+
+@media (min-width:720px){
+  .hero{padding:56px 0 104px}
+  .calc{padding:30px}
+  .opts.cats{grid-template-columns:repeat(4,1fr)}
+  .list.two{grid-template-columns:1fr 1fr}
+}
+
+.sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.warnbox{font-size:12.5px;color:var(--red-dark);background:var(--red-soft);border-radius:8px;padding:8px 10px;margin-top:8px}
+.coe{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:22px}
+.coe .chip{padding:10px 0;font-size:15px}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="华阳 Hua Yang">
+      <svg class="logo" viewBox="0 0 1176 225" role="img" aria-label="Hua Yang" xmlns="http://www.w3.org/2000/svg"><rect width="204.6" height="225.0" fill="#EE2028"/><g fill="#fff"><rect x="37.2" y="32.1" width="18.0" height="160.8"/><rect x="149.4" y="32.1" width="17.7" height="160.8"/><rect x="92.4" y="0.0" width="18.0" height="93.3"/><rect x="92.4" y="75.3" width="74.7" height="18.0"/><rect x="37.2" y="130.5" width="74.7" height="17.4"/><rect x="94.2" y="147.9" width="17.7" height="68.1"/></g><path transform="translate(297 54)" fill="currentColor" d="M170 121.9C155.9 120.5 144.4 114.5 138 105.1C130 93.4 129 86.8 129 39.8L129 3L139.5 3L150 3L150 38.8C150 58.4 150.5 77.6 151 81.5C152.4 90.8 156.3 97.6 162.5 101.5C167.1 104.4 167.8 104.5 178.4 104.5C188.8 104.5 189.8 104.3 194.3 101.7C200 98.3 204.4 92 205.9 84.9C206.6 81.8 207 64.8 207 41.5L207 3L217.5 3L228 3L228 42.8C228 86.7 227.6 90.4 221.8 101.2C213.4 117 195 124.3 170 121.9ZM825.5 121.9C810.9 120.5 799.4 115.2 790.2 105.6C779.6 94.5 774.9 81.5 774.9 62.5C774.9 45.6 777.6 35.3 785.2 24C798.9 3.5 830.1 -4.6 857.6 5.4C865.2 8.2 874 13.7 874 15.6C874 16.8 868.5 28.6 867.4 29.9C867.3 30.1 864.5 28.7 861.3 26.7C851 20.6 846.9 19.5 833.5 19.5C823.4 19.5 820.8 19.9 816.9 21.7C802.9 28.2 797 40.1 797 62C797 74.3 798.3 80.9 802.1 88.5C808.6 101.6 824.3 107.7 844.2 105C859.2 103 858 104.5 858 87.6L858 73.1L845.2 72.8L832.5 72.5L832.2 64.8L831.9 57L854.5 57L877 57L876.8 85.7L876.5 114.4L871.5 116.3C859.3 120.8 839.3 123.3 825.5 121.9ZM1 62L1 3L11.5 3L22 3L22 27.5L22 52L52.5 52L83 52L83 27.5L83 3L93.5 3L104 3L104 62L104 121L93.5 121L83 121L83 95.5L83 70L52.5 70L22 70L22 95.5L22 121L11.5 121L1 121L1 62ZM241 120.1C241 119.6 247 106 254.3 89.8C261.6 73.7 273.4 47.6 280.5 31.8L293.5 3L302.5 3L311.5 3L326.9 37.3C335.4 56.1 344.1 75.1 346.1 79.5C348.1 83.9 353 94.7 357 103.5C361 112.3 364.4 119.8 364.7 120.2C364.9 120.7 360.2 121 354.3 121L343.4 121L337.5 107L331.6 93L302.6 93.2L273.7 93.5L267.7 107.2L261.7 121L251.4 121C245.7 121 241 120.6 241 120.1ZM452 97.5L452 74L428.5 39.1C415.6 19.9 405 3.9 405 3.6C405 3.3 410.3 3 416.9 3L428.7 3L445.6 29.4C458.2 49.2 462.8 55.6 463.6 54.7C464.2 54 471.6 42.7 480 29.5C488.4 16.3 495.8 4.9 496.5 4.2C497.3 3.3 500.8 3 509.4 3.2L521.1 3.5L497.6 38.5L474 73.5L474 97.2L474 121L463 121L452 121L452 97.5ZM516 120.1C516 119.6 524.1 101.2 534 79.3C544 57.4 555.8 31.3 560.3 21.3L568.5 3L577.5 3L586.5 3L604.9 43.8C615.1 66.2 627.1 92.7 631.6 102.8L639.9 121L629.1 121L618.4 121L612.5 107L606.6 93L577.6 93.2L548.6 93.5L542.7 107.2L536.8 121L526.4 121C520.7 121 516 120.6 516 120.1ZM653 62L653 3L661 3L668.9 3L700.2 43.7L731.5 84.3L731.8 43.7L732 3L742.5 3L753 3L752.8 61.8L752.5 120.5L744.5 120.8L736.5 121L705 80.1L673.5 39.1L673.2 80.1L673 121L663 121L653 121L653 62ZM324 76.2C324 75.1 304 28.6 303.1 27.7C302.5 27.1 292.5 49.4 282.5 73.2L281 77L302.5 77C314.3 77 324 76.6 324 76.2ZM599 76.2C599 75 579 28.6 578.1 27.7C577.5 27.1 563.5 57.9 556.3 75.8C555.9 76.7 560.5 77 577.4 77C589.3 77 599 76.6 599 76.2Z"/></svg>
+      <span class="div"></span><small>Used<br>Cars</small>
+    </a>
+    <a class="hdr-wa js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Used Cars · 二手车</span>
+      <h1>买二手车？<br><span class="hl">先算清楚</span><span class="nw">每个月要供多少</span></h1>
+      <p class="en-sub">Buying a used car? Work out your monthly instalment first.</p>
+      <div class="trust"><span>Since 1984</span><span>100,000+ cars</span><span>Carros Centre</span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="calc" id="calculator">
+      <div class="field">
+        <div class="step-label"><span class="n">1</span>车价 <span class="en">Car price (all-in)</span></div>
+        <div class="inp"><span>$</span><input id="price" type="text" inputmode="numeric" autocomplete="off" aria-label="Car price"></div>
+      </div>
+
+      <div class="step-label"><span class="n">2</span>车子的 OMV <span class="en">Open Market Value</span></div>
+      <p class="hint">OMV 决定最多可以贷多少。不确定的话，WhatsApp 问我们。</p>
+      <div class="sel2" role="group" aria-label="OMV">
+        <button class="opt" data-omv="70" aria-pressed="true"><b>OMV ≤ $20,000</b><span>最多贷 70%<br>Max loan 70%</span></button>
+        <button class="opt" data-omv="60" aria-pressed="false"><b>OMV &gt; $20,000</b><span>最多贷 60%<br>Max loan 60%</span></button>
+      </div>
+
+      <div class="step-label"><span class="n">3</span>COE 还剩几年？ <span class="en">COE left (years)</span></div>
+      <p class="hint">贷款年限不能超过 COE 剩下的年份。Loan can't run past COE expiry.</p>
+      <div class="coe" id="coeLeft">
+        <button class="chip" data-c="1" aria-pressed="false">1</button><button class="chip" data-c="2" aria-pressed="false">2</button><button class="chip" data-c="3" aria-pressed="false">3</button><button class="chip" data-c="4" aria-pressed="false">4</button><button class="chip" data-c="5" aria-pressed="false">5</button><button class="chip" data-c="6" aria-pressed="false">6</button><button class="chip" data-c="7" aria-pressed="true">7+</button>
+      </div>
+
+      <div class="sec-head"><span class="pill">贷款 LOAN</span><div><b>首付和月供</b><span class="en" style="display:block">Downpayment &amp; monthly instalment</span></div></div>
+
+      <div class="field">
+        <div class="step-label"><span class="n">4</span>首付 <span class="en">Downpayment</span></div>
+        <div class="inp"><span>$</span><input id="down" type="text" inputmode="numeric" autocomplete="off" aria-label="Downpayment"></div>
+        <div class="chips" id="downChips" style="grid-template-columns:repeat(4,1fr)">
+          <button class="chip" data-pct="min" aria-pressed="true" id="minChip">最低 30%</button>
+          <button class="chip" data-pct="50" aria-pressed="false">50%</button>
+          <button class="chip" data-pct="60" aria-pressed="false">60%</button>
+          <button class="chip" data-pct="100" aria-pressed="false">全付 Cash</button>
+        </div>
+        <p class="warnbox" id="downWarn" hidden></p>
+      </div>
+
+      <div class="field">
+        <div class="step-label"><span class="n">5</span>年利率 <span class="en">Interest rate (flat, p.a.)</span></div>
+        <div class="inp"><input id="rate" type="text" inputmode="decimal" autocomplete="off" aria-label="Interest rate"><span>% 每年</span></div>
+      </div>
+
+      <div class="field">
+        <div class="step-label"><span class="n">6</span>贷款年限 <span class="en">Loan tenure</span></div>
+        <p class="hint" id="tenureHint">最长 7 年。Max 7 years.</p>
+        <div class="tenure" id="tenure">
+          <button class="chip" data-t="1" aria-pressed="false">1</button><button class="chip" data-t="2" aria-pressed="false">2</button><button class="chip" data-t="3" aria-pressed="false">3</button><button class="chip" data-t="4" aria-pressed="false">4</button><button class="chip" data-t="5" aria-pressed="false">5</button><button class="chip" data-t="6" aria-pressed="false">6</button><button class="chip" data-t="7" aria-pressed="true">7</button>
+        </div>
+        <p class="hint" style="margin-top:6px;text-align:center">年 years</p>
+      </div>
+
+      <div class="loan-out" aria-live="polite">
+        <div class="big"><div class="lbl">每月供款 Monthly instalment</div><div class="v" id="monthly">$—<small> /月</small></div></div>
+        <div class="lrow"><span>车价 · Car price</span><b id="lPrice">—</b></div>
+        <div class="lrow"><span>首付 · Downpayment</span><b id="lDown">—</b></div>
+        <div class="lrow"><span>贷款额 · Loan amount</span><b id="lLoan">—</b></div>
+        <div class="lrow"><span>总利息 · Total interest</span><b id="lInt">—</b></div>
+        <div class="lrow"><span>贷款年限 · Tenure</span><b id="lTen">—</b></div>
+      </div>
+      <p class="disclaimer">月供只是估算，按 flat rate 计算，不含保险和路税。协助申请银行贷款，实际利率和贷款额以银行批准为准。<br>Estimate only, flat rate, excludes insurance and road tax. Bank financing arranged for you, subject to bank approval.</p>
+
+      <a class="btn-wa js-wa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>
+        <span>WhatsApp 问车价和贷款<small>Ask about cars &amp; financing</small></span>
+      </a>
+    </div>
+
+    <section class="block" id="promise">
+      <div class="kicker">Every car comes with</div>
+      <h2>在华阳买车，每辆都有<span class="en">What you get with every car</span></h2>
+      <p class="lead">报价就是 all-in 价，该有的都包在里面，不会到最后才加钱。</p>
+      <div class="list two">
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M8.5 11l1.8 1.8L13.8 9"/></svg></div><div><b>独立 STA 车况检查</b><p>Independent STA pre-purchase inspection.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/></svg></div><div><b>6 个月引擎和变速箱保修</b><p>6-month engine &amp; gearbox warranty.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><b>交车前保养</b><p>Serviced before handover.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><div><b>All-in 报价</b><p>One all-in price. No surprises at the end.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></div><div><b>免费隔音</b><p>Free soundproofing.</p></div></div>
+        <div class="item"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></div><div><b>送你 Drive Kit</b><p>Umbrella, phone stand, car charger, tissue box &amp; air freshener.</p></div></div>
+      </div>
+    </section>
+
+    <section class="block" id="tradein">
+      <div class="free">
+        <span class="tag">TRADE-IN · 旧车抵价</span>
+        <h2>有旧车？直接拿来抵车价<span class="en">Trade in your current car</span></h2>
+        <p class="lead">旧车卖给我们，新车一次搞定，你不用两边跑。</p>
+        <ul class="checks">
+          <li><span>$0 手续费<span class="en">No fees</span></span></li>
+          <li><span>谈好当场付款<span class="en">Paid on the spot once agreed</span></span></li>
+          <li><span>帮你还清旧车贷款<span class="en">Car loan settled for you</span></span></li>
+          <li><span>过户手续我们办<span class="en">Transfer paperwork handled</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="process">
+      <div class="kicker">How it works</div>
+      <h2>买车流程，简单 4 步<span class="en">4 simple steps</span></h2>
+      <div class="steps" style="margin-top:18px">
+        <div class="stp"><div class="num">1</div><div><b>WhatsApp 告诉我们你的预算</b><p>Tell us your budget and the car you want.</p></div></div>
+        <div class="stp"><div class="num">2</div><div><b>预约看车、试车</b><p>Book a viewing and test drive at Carros Centre.</p></div></div>
+        <div class="stp"><div class="num">3</div><div><b>All-in 报价，协助申请银行贷款</b><p>Get an all-in quote. Bank financing arranged for you.</p></div></div>
+        <div class="stp"><div class="num">4</div><div><b>保养好再交车</b><p>Serviced and handed over, Drive Kit included.</p></div></div>
+      </div>
+    </section>
+
+    <section class="block" id="whatsapp" style="padding-top:20px">
+      <a class="btn-wa js-wa" href="#" target="_blank" rel="noopener" style="font-size:18px;padding:17px">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>
+        <span>WhatsApp 预约看车<small>Book a viewing</small></span>
+      </a>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="kicker">Visit us</div>
+      <h2>地址与联系方式<span class="en">Address &amp; contact</span></h2>
+      <div class="contact" style="margin-top:16px">
+        <div class="crow"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>地址 Address</b><span class="v" id="addr">Carros Centre, 60 Jalan Lam Huat</span></div></div>
+        <div class="crow"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></div><div><b>电话 Phone</b><a id="phone" href="#">—</a></div></div>
+        <div class="crow"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>营业时间 Opening hours</b><span class="v" id="hours">—</span></div></div>
+        <a class="map-btn" id="mapBtn" href="#" target="_blank" rel="noopener">在 Google Maps 打开 · Open in Maps</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <svg class="logo" aria-hidden="true" viewBox="0 0 1176 225" role="img" aria-label="Hua Yang" xmlns="http://www.w3.org/2000/svg"><rect width="204.6" height="225.0" fill="#EE2028"/><g fill="#fff"><rect x="37.2" y="32.1" width="18.0" height="160.8"/><rect x="149.4" y="32.1" width="17.7" height="160.8"/><rect x="92.4" y="0.0" width="18.0" height="93.3"/><rect x="92.4" y="75.3" width="74.7" height="18.0"/><rect x="37.2" y="130.5" width="74.7" height="17.4"/><rect x="94.2" y="147.9" width="17.7" height="68.1"/></g><path transform="translate(297 54)" fill="currentColor" d="M170 121.9C155.9 120.5 144.4 114.5 138 105.1C130 93.4 129 86.8 129 39.8L129 3L139.5 3L150 3L150 38.8C150 58.4 150.5 77.6 151 81.5C152.4 90.8 156.3 97.6 162.5 101.5C167.1 104.4 167.8 104.5 178.4 104.5C188.8 104.5 189.8 104.3 194.3 101.7C200 98.3 204.4 92 205.9 84.9C206.6 81.8 207 64.8 207 41.5L207 3L217.5 3L228 3L228 42.8C228 86.7 227.6 90.4 221.8 101.2C213.4 117 195 124.3 170 121.9ZM825.5 121.9C810.9 120.5 799.4 115.2 790.2 105.6C779.6 94.5 774.9 81.5 774.9 62.5C774.9 45.6 777.6 35.3 785.2 24C798.9 3.5 830.1 -4.6 857.6 5.4C865.2 8.2 874 13.7 874 15.6C874 16.8 868.5 28.6 867.4 29.9C867.3 30.1 864.5 28.7 861.3 26.7C851 20.6 846.9 19.5 833.5 19.5C823.4 19.5 820.8 19.9 816.9 21.7C802.9 28.2 797 40.1 797 62C797 74.3 798.3 80.9 802.1 88.5C808.6 101.6 824.3 107.7 844.2 105C859.2 103 858 104.5 858 87.6L858 73.1L845.2 72.8L832.5 72.5L832.2 64.8L831.9 57L854.5 57L877 57L876.8 85.7L876.5 114.4L871.5 116.3C859.3 120.8 839.3 123.3 825.5 121.9ZM1 62L1 3L11.5 3L22 3L22 27.5L22 52L52.5 52L83 52L83 27.5L83 3L93.5 3L104 3L104 62L104 121L93.5 121L83 121L83 95.5L83 70L52.5 70L22 70L22 95.5L22 121L11.5 121L1 121L1 62ZM241 120.1C241 119.6 247 106 254.3 89.8C261.6 73.7 273.4 47.6 280.5 31.8L293.5 3L302.5 3L311.5 3L326.9 37.3C335.4 56.1 344.1 75.1 346.1 79.5C348.1 83.9 353 94.7 357 103.5C361 112.3 364.4 119.8 364.7 120.2C364.9 120.7 360.2 121 354.3 121L343.4 121L337.5 107L331.6 93L302.6 93.2L273.7 93.5L267.7 107.2L261.7 121L251.4 121C245.7 121 241 120.6 241 120.1ZM452 97.5L452 74L428.5 39.1C415.6 19.9 405 3.9 405 3.6C405 3.3 410.3 3 416.9 3L428.7 3L445.6 29.4C458.2 49.2 462.8 55.6 463.6 54.7C464.2 54 471.6 42.7 480 29.5C488.4 16.3 495.8 4.9 496.5 4.2C497.3 3.3 500.8 3 509.4 3.2L521.1 3.5L497.6 38.5L474 73.5L474 97.2L474 121L463 121L452 121L452 97.5ZM516 120.1C516 119.6 524.1 101.2 534 79.3C544 57.4 555.8 31.3 560.3 21.3L568.5 3L577.5 3L586.5 3L604.9 43.8C615.1 66.2 627.1 92.7 631.6 102.8L639.9 121L629.1 121L618.4 121L612.5 107L606.6 93L577.6 93.2L548.6 93.5L542.7 107.2L536.8 121L526.4 121C520.7 121 516 120.6 516 120.1ZM653 62L653 3L661 3L668.9 3L700.2 43.7L731.5 84.3L731.8 43.7L732 3L742.5 3L753 3L752.8 61.8L752.5 120.5L744.5 120.8L736.5 121L705 80.1L673.5 39.1L673.2 80.1L673 121L663 121L653 121L653 62ZM324 76.2C324 75.1 304 28.6 303.1 27.7C302.5 27.1 292.5 49.4 282.5 73.2L281 77L302.5 77C314.3 77 324 76.6 324 76.2ZM599 76.2C599 75 579 28.6 578.1 27.7C577.5 27.1 563.5 57.9 556.3 75.8C555.9 76.7 560.5 77 577.4 77C589.3 77 599 76.6 599 76.2Z"/></svg>
+  <div class="slogan">Honest deal. Right car. Since 1984.</div>
+  © <span id="yr"></span> 华阳 Hua Yang · Carros Centre, Singapore<br>
+  Huayang Credit Pte Ltd · 贷款以银行批准为准 Subject to bank approval.
+</footer>
+
+<div class="sticky">
+  <a class="btn-wa js-wa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>
+    <span>WhatsApp 问车 / 预约看车</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  var C = window.SITE_CONFIG || {}, L0 = C.loan || {};
+  var num = String(C.whatsappNumber || "").replace(/[^\d]/g, "");
+  var waUrl = "https://wa.me/" + num + "?text=" + encodeURIComponent(C.whatsappMessage || "你好，我想看车 / 了解车贷");
+  document.querySelectorAll(".js-wa").forEach(function(a){ a.href = waUrl; });
+  document.getElementById("addr").textContent = (C.address || "") + (C.unit ? ", " + C.unit : "");
+  var ph = document.getElementById("phone"); ph.textContent = C.phoneDisplay || ""; ph.href = "tel:" + (C.phoneLink || "");
+  document.getElementById("hours").textContent = C.hours || "";
+  document.getElementById("mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((C.address || "") + " " + (C.unit || ""));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  var S = {price: +L0.defaultPrice || 80000, ltv: 70, coe: 7, downPct: "min", down: 0, rate: (L0.defaultRate != null ? +L0.defaultRate : 2.88), tenure: 7};
+  var priceEl = document.getElementById("price"), downEl = document.getElementById("down"), rateEl = document.getElementById("rate");
+  var downChips = document.querySelectorAll("#downChips .chip"), tenChips = document.querySelectorAll("#tenure .chip"), coeChips = document.querySelectorAll("#coeLeft .chip");
+  function money(n){ return "$" + Math.round(n).toLocaleString("en-SG"); }
+  function toNum(v){ v = parseFloat(String(v).replace(/[^\d.]/g, "")); return isFinite(v) ? v : 0; }
+  priceEl.value = S.price.toLocaleString("en-SG"); rateEl.value = S.rate;
+
+  function render(){
+    var price = S.price, minPct = 100 - S.ltv, minDown = Math.ceil(price * minPct / 100);
+    document.getElementById("minChip").textContent = "最低 " + minPct + "%";
+    if (S.downPct === "min") S.down = minDown;
+    else if (S.downPct !== null) S.down = Math.round(price * S.downPct / 100);
+    var warn = document.getElementById("downWarn");
+    var down = Math.min(Math.max(S.down, 0), price);
+    if (price && down < minDown){ warn.hidden = false; warn.textContent = "首付最少 " + minPct + "%（" + money(minDown) + "）。按最低首付计算。Min downpayment is " + minPct + "%."; down = minDown; }
+    else warn.hidden = true;
+    if (document.activeElement !== downEl) downEl.value = Math.round(S.downPct === null ? S.down : down).toLocaleString("en-SG");
+    downChips.forEach(function(c){ c.setAttribute("aria-pressed", String(S.downPct) === c.dataset.pct ? "true" : "false"); });
+    coeChips.forEach(function(c){ c.setAttribute("aria-pressed", +c.dataset.c === S.coe ? "true" : "false"); });
+    var mt = Math.min(7, S.coe);
+    if (S.tenure > mt) S.tenure = mt;
+    tenChips.forEach(function(c){ var t = +c.dataset.t; c.disabled = t > mt; c.setAttribute("aria-pressed", t === S.tenure ? "true" : "false"); });
+    document.getElementById("tenureHint").textContent = S.coe < 7
+      ? "COE 只剩 " + S.coe + " 年，贷款最长 " + mt + " 年。Loan can't run past COE expiry."
+      : "最长 7 年。Max 7 years.";
+    var loan = Math.max(0, price - down);
+    var interest = loan * (S.rate / 100) * S.tenure;
+    var monthly = loan ? (loan + interest) / (S.tenure * 12) : 0;
+    document.getElementById("monthly").innerHTML = (price ? (loan ? money(Math.ceil(monthly)) : "$0") : "$—") + "<small> /月 month</small>";
+    document.getElementById("lPrice").textContent = price ? money(price) : "—";
+    document.getElementById("lDown").textContent = money(down);
+    document.getElementById("lLoan").textContent = money(loan);
+    document.getElementById("lInt").textContent = money(Math.round(interest));
+    document.getElementById("lTen").textContent = loan ? S.tenure + " 年 · " + (S.tenure * 12) + " 个月" : "现金 Cash";
+  }
+  priceEl.addEventListener("input", function(){ S.price = Math.round(toNum(priceEl.value)); render(); });
+  priceEl.addEventListener("blur", function(){ priceEl.value = S.price ? S.price.toLocaleString("en-SG") : ""; });
+  downEl.addEventListener("input", function(){ S.downPct = null; S.down = Math.round(toNum(downEl.value)); render(); });
+  downEl.addEventListener("blur", function(){ if (S.downPct === null && S.down < Math.ceil(S.price * (100 - S.ltv) / 100)) { S.downPct = "min"; } render(); });
+  rateEl.addEventListener("input", function(){ S.rate = Math.min(toNum(rateEl.value), 30); render(); });
+  downChips.forEach(function(c){ c.addEventListener("click", function(){ S.downPct = c.dataset.pct === "min" ? "min" : +c.dataset.pct; render(); }); });
+  tenChips.forEach(function(c){ c.addEventListener("click", function(){ if (!c.disabled){ S.tenure = +c.dataset.t; render(); } }); });
+  coeChips.forEach(function(c){ c.addEventListener("click", function(){ S.coe = +c.dataset.c; render(); }); });
+  var omvBtns = document.querySelectorAll("[data-omv]");
+  omvBtns.forEach(function(b){ b.addEventListener("click", function(){
+    omvBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    S.ltv = +b.dataset.omv; render();
+  }); });
+  render();
+})();
+</script>
+</body>
+</html>
