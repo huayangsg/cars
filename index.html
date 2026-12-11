@@ -192,8 +192,9 @@ footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px
 
 .sel2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
 .warnbox{font-size:12.5px;color:var(--red-dark);background:var(--red-soft);border-radius:8px;padding:8px 10px;margin-top:8px}
-.coe{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:22px}
-.coe .chip{padding:10px 0;font-size:15px}
+.sel-wrap{position:relative;padding:0}
+.sel-wrap::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel-wrap select{appearance:none;-webkit-appearance:none;width:100%;height:100%;border:0;background:transparent;font:inherit;font-size:17px;font-weight:650;color:var(--ink);padding:0 40px 0 14px;outline:none;cursor:pointer}
 </style>
 <script src="config.js"></script>
 </head>
@@ -235,9 +236,7 @@ footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px
 
       <div class="step-label"><span class="n">3</span>COE 还剩几年？ <span class="en">COE left (years)</span></div>
       <p class="hint">贷款年限不能超过 COE 剩下的年份。Loan can't run past COE expiry.</p>
-      <div class="coe" id="coeLeft">
-        <button class="chip" data-c="1" aria-pressed="false">1</button><button class="chip" data-c="2" aria-pressed="false">2</button><button class="chip" data-c="3" aria-pressed="false">3</button><button class="chip" data-c="4" aria-pressed="false">4</button><button class="chip" data-c="5" aria-pressed="false">5</button><button class="chip" data-c="6" aria-pressed="false">6</button><button class="chip" data-c="7" aria-pressed="true">7+</button>
-      </div>
+      <div class="inp sel-wrap" style="margin-bottom:22px"><select id="coeLeft" aria-label="COE left (years)"><option value="1">1 年 · 1 year</option><option value="2">2 年 · 2 years</option><option value="3">3 年 · 3 years</option><option value="4">4 年 · 4 years</option><option value="5">5 年 · 5 years</option><option value="6">6 年 · 6 years</option><option value="7" selected>7 年 · 7 years</option><option value="8">8 年 · 8 years</option><option value="9">9 年 · 9 years</option><option value="10">10 年 · 10 years</option></select></div>
 
       <div class="sec-head"><span class="pill">贷款 LOAN</span><div><b>首付和月供</b><span class="en" style="display:block">Downpayment &amp; monthly instalment</span></div></div>
 
@@ -370,7 +369,7 @@ footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px
 
   var S = {price: +L0.defaultPrice || 80000, ltv: 70, coe: 7, downPct: "min", down: 0, rate: (L0.defaultRate != null ? +L0.defaultRate : 2.88), tenure: 7};
   var priceEl = document.getElementById("price"), downEl = document.getElementById("down"), rateEl = document.getElementById("rate");
-  var downChips = document.querySelectorAll("#downChips .chip"), tenChips = document.querySelectorAll("#tenure .chip"), coeChips = document.querySelectorAll("#coeLeft .chip");
+  var downChips = document.querySelectorAll("#downChips .chip"), tenChips = document.querySelectorAll("#tenure .chip"), coeSel = document.getElementById("coeLeft");
   function money(n){ return "$" + Math.round(n).toLocaleString("en-SG"); }
   function toNum(v){ v = parseFloat(String(v).replace(/[^\d.]/g, "")); return isFinite(v) ? v : 0; }
   priceEl.value = S.price.toLocaleString("en-SG"); rateEl.value = S.rate;
@@ -386,7 +385,6 @@ footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px
     else warn.hidden = true;
     if (document.activeElement !== downEl) downEl.value = Math.round(S.downPct === null ? S.down : down).toLocaleString("en-SG");
     downChips.forEach(function(c){ c.setAttribute("aria-pressed", String(S.downPct) === c.dataset.pct ? "true" : "false"); });
-    coeChips.forEach(function(c){ c.setAttribute("aria-pressed", +c.dataset.c === S.coe ? "true" : "false"); });
     var mt = Math.min(7, S.coe);
     if (S.tenure > mt) S.tenure = mt;
     tenChips.forEach(function(c){ var t = +c.dataset.t; c.disabled = t > mt; c.setAttribute("aria-pressed", t === S.tenure ? "true" : "false"); });
@@ -410,7 +408,7 @@ footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px
   rateEl.addEventListener("input", function(){ S.rate = Math.min(toNum(rateEl.value), 30); render(); });
   downChips.forEach(function(c){ c.addEventListener("click", function(){ S.downPct = c.dataset.pct === "min" ? "min" : +c.dataset.pct; render(); }); });
   tenChips.forEach(function(c){ c.addEventListener("click", function(){ if (!c.disabled){ S.tenure = +c.dataset.t; render(); } }); });
-  coeChips.forEach(function(c){ c.addEventListener("click", function(){ S.coe = +c.dataset.c; render(); }); });
+  coeSel.addEventListener("change", function(){ S.coe = +coeSel.value; render(); });
   var omvBtns = document.querySelectorAll("[data-omv]");
   omvBtns.forEach(function(b){ b.addEventListener("click", function(){
     omvBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
