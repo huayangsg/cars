@@ -242,12 +242,14 @@ footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px
 
       <div class="field">
         <div class="step-label"><span class="n">4</span>首付 <span class="en">Downpayment</span></div>
+        <p class="hint" id="minHint">最低首付 30%</p>
         <div class="inp"><span>$</span><input id="down" type="text" inputmode="numeric" autocomplete="off" aria-label="Downpayment"></div>
-        <div class="chips" id="downChips" style="grid-template-columns:repeat(4,1fr)">
-          <button class="chip" data-pct="min" aria-pressed="true" id="minChip">最低 30%</button>
+        <div class="chips" id="downChips" style="grid-template-columns:repeat(5,1fr)">
+          <button class="chip" data-pct="min" aria-pressed="true" id="minChip">30%</button>
+          <button class="chip" data-pct="40" aria-pressed="false" id="pct40">40%</button>
           <button class="chip" data-pct="50" aria-pressed="false">50%</button>
           <button class="chip" data-pct="60" aria-pressed="false">60%</button>
-          <button class="chip" data-pct="100" aria-pressed="false">全付 Cash</button>
+          <button class="chip" data-pct="100" aria-pressed="false">全付</button>
         </div>
         <p class="warnbox" id="downWarn" hidden></p>
       </div>
@@ -376,7 +378,11 @@ footer .slogan{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:6px
 
   function render(){
     var price = S.price, minPct = 100 - S.ltv, minDown = Math.ceil(price * minPct / 100);
-    document.getElementById("minChip").textContent = "最低 " + minPct + "%";
+    document.getElementById("minChip").textContent = minPct + "%";
+    document.getElementById("minHint").textContent = "最低首付 " + minPct + "% · Min downpayment " + minPct + "%";
+    var c40 = document.getElementById("pct40"); c40.hidden = minPct >= 40;
+    document.getElementById("downChips").style.gridTemplateColumns = "repeat(" + (c40.hidden ? 4 : 5) + ",1fr)";
+    if (c40.hidden && S.downPct === 40) S.downPct = "min";
     if (S.downPct === "min") S.down = minDown;
     else if (S.downPct !== null) S.down = Math.round(price * S.downPct / 100);
     var warn = document.getElementById("downWarn");
